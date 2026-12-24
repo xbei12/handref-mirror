@@ -1,0 +1,49 @@
+{
+  "name": "handref-desktop",
+  "productName": "HandRef",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Windows desktop build of the HandRef drawing reference",
+  "author": "HandRef mirror",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "top.handref.desktop",
+    "asar": true,
+    "electronLanguages": ["en-US", "zh-CN"],
+    "files": ["main.js", "package.json"],
+    "extraResources": [
+      {
+        "from": "..",
+        "to": "site",
+        "filter": [
+          "index.html",
+          "favicon.png",
+          "apple-touch-icon.png",
+          "assets/**",
+          "!assets/beacon.min.js",
+          "models/**"
+        ]
+      },
+      {
+        "from": "../handref-assets",
+        "to": "licenses",
+        "filter": ["LICENSE", "NOTICE", "site/LICENSE-*"]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["portable"]
+    },
+    "portable": {
+      "artifactName": "HandRef.exe"
+    }
+  }
+}
