@@ -17,3 +17,10 @@ limit, so it is not committed. `npm start` runs the app without packaging it.
 - Clothing needs a GPU with WebGPU support; hand tracking needs a webcam.
 - All web requests are answered from the bundled files, so nothing is uploaded.
   "About" is not part of this mirror and opens handref.top in the browser.
+
+## Proportions and colours
+
+`assets/handref-extras.js` adds hand and limb proportions and garment colours to
+the site itself, so they work in the browser as well as in the app. The site is
+only available as minified bundles, so that file is imported by
+`index-*.js` and `cloth.worker-*.js`, which call its `hrx…` functions.

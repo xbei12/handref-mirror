@@ -59,7 +59,7 @@ function createWindow() {
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
-      spellcheck: false, // would try to download dictionaries
+      spellcheck: false,
     },
   });
 
@@ -98,6 +98,9 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     protocol.handle('https', serve);
+    // Otherwise Chromium downloads dictionaries outside the handler above.
+    session.defaultSession.setSpellCheckerLanguages([]);
+    session.defaultSession.setSpellCheckerEnabled(false);
 
     // Only this app's own page may use the camera or the clipboard.
     const allowed = new Set(['media', 'clipboard-sanitized-write', 'fullscreen']);
